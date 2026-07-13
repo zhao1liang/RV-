@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Is Your RV Repair Quote Fair? | QuoteCheck</title>
+  <meta name="description" content="Paste your symptom + the dealer's quote. Get an instant read on whether it's reasonable — before you hand over the money." />
+  <meta name="keywords" content="rv repair quote fair, camping world overcharge, rv repair cost estimate, motorhome repair price, rv dealer ripoff" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #1c2430;
+      --ink-soft: #4a5568;
+      --muted: #6b7785;
+      --surface: #f3f6f4;
+      --surface-2: #e8eeea;
+      --white: #ffffff;
+      --accent: #1f6b4a;
+      --accent-dark: #165238;
+      --accent-soft: rgba(31, 107, 74, 0.1);
+      --line: rgba(28, 36, 48, 0.1);
+      --radius: 10px;
+      --max: 640px;
+      --font-display: "Fraunces", Georgia, serif;
+      --font-body: "DM Sans", sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--ink);
+      background: var(--surface);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    /* —— Hero —— */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      color: var(--white);
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .hero__media {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background:
+        linear-gradient(180deg, rgba(12, 28, 22, 0.35) 0%, rgba(12, 28, 22, 0.72) 55%, rgba(12, 28, 22, 0.92) 100%),
+        url("https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=1600&q=80") center / cover no-repeat;
+      transform: scale(1.04);
+      animation: hero-drift 18s ease-in-out infinite alternate;
+    }
+
+    .hero__grain {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      opacity: 0.18;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .hero__inner {
+      width: min(100% - 2rem, var(--max));
+      margin: 0 auto;
+      padding: 5.5rem 0 2.75rem;
+      animation: rise 0.9s ease both;
+    }
+
+    .brand {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+      opacity: 0;
+      animation: rise 0.8s ease 0.1s both;
+    }
+
+    .brand span {
+      color: #8fd6b3;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 7.2vw, 3.15rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      max-width: 16ch;
+      margin-bottom: 1rem;
+      opacity: 0;
+      animation: rise 0.85s ease 0.2s both;
+    }
+
+    .hero__sub {
+      font-size: clamp(1rem, 3.4vw, 1.125rem);
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 36ch;
+      margin-bottom: 1.75rem;
+      opacity: 0;
+      animation: rise 0.85s ease 0.32s both;
+    }
+
+    .hero__cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--white);
+      text-decoration: none;
+      padding: 0.85rem 1.25rem;
+      background: var(--accent);
+      border-radius: var(--radius);
+      transition: background 0.2s ease, transform 0.2s ease;
+      opacity: 0;
+      animation: rise 0.85s ease 0.44s both;
+    }
+
+    .hero__cta:hover {
+      background: var(--accent-dark);
+      transform: translateY(-1px);
+    }
+
+    .hero__cta:active {
+      transform: translateY(0);
+    }
+
+    .hero__cta svg {
+      width: 1rem;
+      height: 1rem;
+      transition: transform 0.2s ease;
+    }
+
+    .hero__cta:hover svg {
+      transform: translateY(2px);
+    }
+
+    /* —— Sections —— */
+    main {
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(31, 107, 74, 0.08), transparent 60%),
+        linear-gradient(180deg, #eef3f0 0%, var(--surface) 28%, var(--surface) 100%);
+    }
+
+    .section {
+      width: min(100% - 2rem, var(--max));
+      margin: 0 auto;
+      padding: 3.25rem 0;
+    }
+
+    .section + .section {
+      border-top: 1px solid var(--line);
+    }
+
+    .section__label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .section h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.45rem, 4.5vw, 1.85rem);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.85rem;
+    }
+
+    .section p,
+    .point p {
+      color: var(--ink-soft);
+      font-size: 1.05rem;
+    }
+
+    /* —— Points —— */
+    .points {
+      list-style: none;
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .point {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.9rem;
+      align-items: start;
+      opacity: 0;
+      animation: rise 0.7s ease both;
+    }
+
+    .point:nth-child(1) { animation-delay: 0.05s; }
+    .point:nth-child(2) { animation-delay: 0.15s; }
+    .point:nth-child(3) { animation-delay: 0.25s; }
+
+    .point__num {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.4;
+      min-width: 1.5rem;
+    }
+
+    .point strong {
+      display: block;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 0.25rem;
+      line-height: 1.35;
+    }
+
+    .point p {
+      font-size: 0.98rem;
+    }
+
+    /* —— Notify —— */
+    .notify {
+      padding-bottom: 4rem;
+    }
+
+    .notify__box {
+      margin-top: 1.5rem;
+    }
+
+    .notify form {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .notify label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .notify input[type="email"] {
+      width: 100%;
+      appearance: none;
+      border: 1.5px solid var(--line);
+      background: var(--white);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 1rem;
+      padding: 0.95rem 1rem;
+      border-radius: var(--radius);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .notify input[type="email"]::placeholder {
+      color: var(--muted);
+    }
+
+    .notify input[type="email"]:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .notify button {
+      appearance: none;
+      border: 0;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--white);
+      background: var(--accent);
+      padding: 0.95rem 1.25rem;
+      border-radius: var(--radius);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .notify button:hover {
+      background: var(--accent-dark);
+      transform: translateY(-1px);
+    }
+
+    .notify button:active {
+      transform: translateY(0);
+    }
+
+    .notify__btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      appearance: none;
+      border: 0;
+      cursor: pointer;
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--white);
+      background: var(--accent);
+      padding: 0.95rem 1.5rem;
+      border-radius: var(--radius);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .notify__btn:hover {
+      background: var(--accent-dark);
+      transform: translateY(-1px);
+    }
+
+    .notify__note {
+      margin-top: 0.85rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    footer {
+      width: min(100% - 2rem, var(--max));
+      margin: 0 auto;
+      padding: 0 0 2.5rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes hero-drift {
+      from { transform: scale(1.04) translateY(0); }
+      to { transform: scale(1.08) translateY(-1.5%); }
+    }
+
+    @media (min-width: 640px) {
+      .hero__inner {
+        padding: 6rem 0 3.5rem;
+      }
+
+      .notify form {
+        grid-template-columns: 1fr auto;
+        align-items: stretch;
+      }
+
+      .notify button {
+        padding-inline: 1.5rem;
+        white-space: nowrap;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+
+      .hero__media {
+        transform: none;
+      }
+
+      .brand,
+      .hero h1,
+      .hero__sub,
+      .hero__cta,
+      .point {
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero__media" aria-hidden="true"></div>
+    <div class="hero__grain" aria-hidden="true"></div>
+    <div class="hero__inner">
+      <p class="brand">Quote<span>Check</span></p>
+      <h1>Is Your RV Repair Quote Fair? Check Before You Pay</h1>
+      <p class="hero__sub">Paste your symptom + the dealer's quote. Get an instant read on whether it's reasonable — before you hand over the money.</p>
+      <a class="hero__cta" href="#notify">
+        Get notified when it launches
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M8 3v10M8 13l4-4M8 13L4 9" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" aria-labelledby="problem-heading">
+      <p class="section__label">The problem</p>
+      <h2 id="problem-heading">Quotes that don't add up</h2>
+      <p>RV owners are waiting months at dealers like Camping World, then getting hit with quotes that don't add up. You shouldn't have to guess whether $2,000 for a slide-out repair is normal or a rip-off.</p>
+    </section>
+
+    <section class="section" aria-labelledby="points-heading">
+      <p class="section__label">What you get</p>
+      <h2 id="points-heading">Three things, straight answers</h2>
+      <ul class="points">
+        <li class="point">
+          <span class="point__num" aria-hidden="true">01</span>
+          <div>
+            <strong>Instant check: is this quote in the normal range for this repair?</strong>
+            <p>See whether the number you're looking at sits in a normal band — or sticks out.</p>
+          </div>
+        </li>
+        <li class="point">
+          <span class="point__num" aria-hidden="true">02</span>
+          <div>
+            <strong>Know if it's something you could DIY first</strong>
+            <p>Spot fixes you might handle yourself before you book a bay and wait.</p>
+          </div>
+        </li>
+        <li class="point">
+          <span class="point__num" aria-hidden="true">03</span>
+          <div>
+            <strong>No more guessing — get a straight answer before you pay</strong>
+            <p>Walk in knowing what fair looks like, not hoping the shop was honest.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section notify" id="notify" aria-labelledby="notify-heading">
+      <p class="section__label">Early access</p>
+      <h2 id="notify-heading">Get notified when it launches</h2>
+      <p>Drop your email. We'll tell you when QuoteCheck is ready — no spam, no sales calls.</p>
+      <div class="notify__box">
+        <a class="notify__btn" href="https://docs.google.com/forms/d/e/1FAIpQLSedlhACe4CNmfENfzPxSFcle8F4aGT45q2ZV4fhWyhS6F0zxQ/viewform" target="_blank" rel="noopener">Notify Me</a>
+        <p class="notify__note">We'll only email you about launch.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 QuoteCheck. Built for RV owners who want a fair deal.</p>
+  </footer>
+</body>
+</html>
